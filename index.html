@@ -2,14 +2,44 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Generador de Incidencias - Soporte Técnico</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <h1>CAU / Soporte Técnico — Generador de Incidencias</h1>
-  <button id="btn-generar">Nueva incidencia</button>
-  <p id="ticket-salida"></p>
+  <main>
+    <h1>CAU / Soporte Técnico — Generador de Incidencias</h1>
 
-  <!-- Carga primero la librería Aventura.js y después tu gramática -->
+    <section class="controles" aria-label="Generación de incidencias">
+      <label for="categoria-incidencia">Categoría</label>
+      <select id="categoria-incidencia">
+        <option value="Todas">Todas</option>
+        <option value="Hardware">Hardware</option>
+        <option value="Red">Red</option>
+        <option value="Software">Software</option>
+      </select>
+      <button id="btn-generar" type="button">Nueva incidencia</button>
+    </section>
+
+    <section aria-labelledby="titulo-ticket-actual">
+      <h2 id="titulo-ticket-actual">Incidencia actual</h2>
+      <article id="ticket-actual" class="ticket ticket-actual" aria-live="polite">
+        <p id="ticket-categoria" class="ticket-categoria"></p>
+        <p id="ticket-salida"></p>
+      </article>
+    </section>
+
+    <section aria-labelledby="titulo-historial">
+      <div class="historial-encabezado">
+        <h2 id="titulo-historial">Historial reciente</h2>
+        <button id="btn-limpiar-historial" type="button">Limpiar historial</button>
+      </div>
+      <p id="historial-vacio">Aún no hay incidencias en el historial.</p>
+      <ol id="historial-incidencias" aria-live="polite"></ol>
+    </section>
+  </main>
+
+  <!-- Carga primero la librería Aventura.js y después la gramática de incidencias -->
   <script src="aventura.js"></script>
   <script src="incidencias.js"></script>
 </body>

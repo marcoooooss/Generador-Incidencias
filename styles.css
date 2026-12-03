@@ -1,0 +1,142 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #172033;
+  background: #f3f6fb;
+  --surface: #ffffff;
+  --border: #d7dfeb;
+  --accent: #2456a6;
+  --priority-low: #27805a;
+  --priority-medium: #b27811;
+  --priority-high: #c44c2c;
+  --priority-critical: #a8273c;
+}
+
+body {
+  margin: 0;
+  padding: 2rem;
+}
+
+main {
+  margin: 0 auto;
+  max-width: 52rem;
+}
+
+h1,
+h2 {
+  color: #142746;
+}
+
+.controles,
+.historial-encabezado {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.controles {
+  flex-wrap: wrap;
+  margin: 1.5rem 0 2rem;
+}
+
+select,
+button {
+  min-height: 2.5rem;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  font: inherit;
+}
+
+button {
+  border-color: var(--accent);
+  color: #ffffff;
+  background: var(--accent);
+  cursor: pointer;
+}
+
+button:hover {
+  background: #193f7c;
+}
+
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid #8bb5f3;
+  outline-offset: 2px;
+}
+
+.ticket {
+  border: 1px solid var(--border);
+  border-left: 0.35rem solid var(--accent);
+  border-radius: 0.55rem;
+  background: var(--surface);
+}
+
+.ticket-actual {
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 0.25rem 0.9rem rgb(28 48 78 / 8%);
+}
+
+.ticket-historial {
+  padding: 0.85rem 1rem;
+  color: #47546a;
+}
+
+.ticket-categoria {
+  width: fit-content;
+  margin-top: 0;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  color: #1d477f;
+  background: #e8f0fc;
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+#historial-incidencias {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#ticket-actual[data-prioridad="BAJA"],
+.ticket-historial[data-prioridad="BAJA"] {
+  border-left-color: var(--priority-low);
+}
+
+#ticket-actual[data-prioridad="MEDIA"],
+.ticket-historial[data-prioridad="MEDIA"] {
+  border-left-color: var(--priority-medium);
+}
+
+#ticket-actual[data-prioridad="ALTA"],
+.ticket-historial[data-prioridad="ALTA"] {
+  border-left-color: var(--priority-high);
+}
+
+#ticket-actual[data-prioridad="CRÍTICA"],
+.ticket-historial[data-prioridad="CRÍTICA"] {
+  border-left-color: var(--priority-critical);
+}
+
+@media (max-width: 40rem) {
+  body {
+    padding: 1rem;
+  }
+
+  .controles {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .historial-encabezado {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
